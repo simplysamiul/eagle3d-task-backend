@@ -6,11 +6,11 @@ const router = express.Router();
 
 /*
  * Hard-coded demo credentials:
- * email: eagle3dstreaming.com
+ * email: admin@eagle3dstreaming.com
  * password: eagle3dstreaming
  */
 
-const DEMO_EMAIL = process.env.DEMO_EMAIL || "eagle3dstreaming.com";
+const DEMO_EMAIL = process.env.DEMO_EMAIL || "admin@eagle3dstreaming.com";
 const DEMO_PASSWORD = process.env.DEMO_PASSWORD || "eagle3dstreaming";
 const cookieName = process.env.COOKIE_NAME || "jid";
 const cookieOptions = {
