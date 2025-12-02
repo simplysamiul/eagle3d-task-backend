@@ -6,7 +6,7 @@ export interface AuthRequest extends Request {
 }
 
 export function requireAuth(req: AuthRequest, res: Response, next: NextFunction) {
-  const cookieName = process.env.COOKIE_NAME || "jid";
+  const cookieName = process.env.COOKIE_NAME || "token";
   const token = req.cookies?.[cookieName];
 
   if (!token) {

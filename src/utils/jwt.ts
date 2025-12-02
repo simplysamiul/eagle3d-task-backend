@@ -3,7 +3,7 @@ import jwt, { SignOptions } from "jsonwebtoken";
 const JWT_SECRET = process.env.JWT_SECRET || "dev-secret";
 
 const jwtOptions: SignOptions = {
-   expiresIn:  2 * 60 * 60,
+   expiresIn:  2 * 60 * 60 * 1000,
 };
 
 export function signToken(payload: Record<string, any>) {

@@ -8,16 +8,20 @@ dotenv.config();
 
 
 const app = express();
-const PORT = process.env.PORT || 3000;
-const FRONTEND_ORIGIN = process.env.FRONTEND_ORIGIN || "http://localhost:3000";
+const PORT = process.env.PORT || 4000;
 
 // middleware
 app.use(express.json());
 app.use(cookieParser());
-app.use(cors({
-  origin: FRONTEND_ORIGIN,
-  credentials: true
-}));
+app.use(
+  cors({
+    origin: [
+      "http://localhost:3000",   // your frontend in dev
+      // "https://your-frontend.vercel.app", // your deployed frontend
+    ],
+    credentials: true, // REQUIRED for cookies
+  })
+);
 
 
 
