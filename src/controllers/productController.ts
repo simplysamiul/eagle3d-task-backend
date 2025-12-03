@@ -38,13 +38,13 @@ export async function createProduct(req: Request, res: Response) {
   try {
     const parsed = productCreateSchema.parse(req.body);
     const now = FieldValue.serverTimestamp();
-    await db.collection(PRODUCTS_COL).add({
+    const docRef = await db.collection(PRODUCTS_COL).add({
       ...parsed,
       createdAt: now,
       updatedAt: now
     });
-    // const snapshot = await docRef.get();
-    res.status(201).json({status:true, message:"Product added successfully..!"});
+    const snapshot = await docRef.get();
+    res.status(201).json({ data: { id: snapshot.id, ...(snapshot.data() as any) } });
   } catch (err: any) {
     console.error(err);
     if (err.name === "ZodError") return res.status(400).json({ message: "Validation failed", errors: err.errors });

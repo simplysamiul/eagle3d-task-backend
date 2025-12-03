@@ -20,8 +20,6 @@ export function requireAuth(req: AuthRequest, res: Response, next: NextFunction)
     token = req.cookies?.[cookieName];
   }
 
-  console.log("Received token:", token);
-
   if (!token) {
     return res.status(401).json({ message: "Authentication required" });
   }

@@ -16,10 +16,10 @@ app.use(cookieParser());
 app.use(
   cors({
     origin: [
-      "http://localhost:3000",   // your frontend in dev
-      // "https://your-frontend.vercel.app", // your deployed frontend
+      "http://localhost:3000",   // frontend in dev
+      "https://eagle3d-task-frontend.vercel.app", //  deployed frontend
     ],
-    credentials: true, // REQUIRED for cookies
+    credentials: true, 
   })
 );
 
